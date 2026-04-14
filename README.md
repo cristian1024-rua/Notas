@@ -57,27 +57,6 @@ portal-notas/
 └── README.md
 ```
 
----
-
-## Capturas del proyecto
-
-### Vista principal
-![Vista principal del Portal de Notas con formulario de búsqueda](capturas/vista-principal.png)
-
-### Tabla de notas generada
-![Tabla de calificaciones con badges de estado aprobado/reprobado](capturas/tabla-notas.png)
-
-### Skip link visible al hacer Tab
-![Skip link "Saltar al contenido principal" visible con teclado](capturas/skip-link.png)
-
-### Auditoría Lighthouse — Accesibilidad
-![Puntuación Lighthouse: 100 en accesibilidad](capturas/lighthouse.png)
-
-### Auditoría WAVE — 0 errores
-![WAVE sin errores críticos en las secciones implementadas](capturas/wave.png)
-
----
-
 ## Cómo verificar las consideraciones
 
 ### Navegación por teclado (Consideración A + F)
