@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Notas — Universidad Cooperativa de Colombia</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Consideración F: Skip link para navegación por teclado -->
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Consideración G: HTML semántico — header con nav -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="logo-area">
+        <!-- Consideración D: texto alternativo en imagen -->
+        <img
+          src="logo-ucc.svg"
+          alt="Logo Universidad Cooperativa de Colombia"
+          width="48"
+          height="48"
+          class="logo-img"
+          onerror="this.style.display='none'"
+        />
+        <span class="site-title">Portal de Notas</span>
+      </div>
+
+      <!-- Consideración G: nav semántico con aria-label -->
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list" role="list">
+          <li><a href="#contenido-principal" class="nav-link" aria-current="page">Mis notas</a></li>
+          <li><a href="#historico" class="nav-link">Historial</a></li>
+          <li><a href="#perfil" class="nav-link">Perfil</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Consideración G: main semántico con id para skip link -->
+  <main id="contenido-principal" tabindex="-1">
+
+    <!-- Sección de búsqueda / filtro -->
+    <section aria-labelledby="titulo-filtros" class="section-filtros">
+      <h1 id="titulo-filtros">Consulta de Notas</h1>
+      <p class="subtitle">Selecciona el período y la asignatura para visualizar tus calificaciones.</p>
+
+      <!-- Consideración E: Formulario accesible con labels vinculados -->
+      <form
+        id="form-filtro"
+        class="form-filtro"
+        novalidate
+        aria-describedby="instrucciones-form"
+      >
+        <p id="instrucciones-form" class="form-instrucciones">
+          Los campos marcados con <span aria-hidden="true">*</span>
+          <span class="sr-only">asterisco</span> son obligatorios.
+        </p>
+
+        <div class="campo-grupo">
+          <!-- Consideración E: label explícitamente vinculado con for/id -->
+          <label for="periodo" class="campo-label">
+            Período académico <span aria-hidden="true">*</span>
+            <span class="sr-only">(obligatorio)</span>
+          </label>
+          <select
+            id="periodo"
+            name="periodo"
+            class="campo-select"
+            required
+            aria-required="true"
+            aria-describedby="periodo-error"
+          >
+            <option value="">-- Selecciona un período --</option>
+            <option value="2024-1">2024 — Semestre I</option>
+            <option value="2024-2">2024 — Semestre II</option>
+            <option value="2025-1">2025 — Semestre I</option>
+            <option value="2025-2" selected>2025 — Semestre II</option>
+          </select>
+          <!-- Consideración E: mensaje de error descriptivo asociado con aria-describedby -->
+          <span
+            id="periodo-error"
+            class="campo-error"
+            role="alert"
+            aria-live="polite"
+            hidden
+          >Debes seleccionar un período académico.</span>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="asignatura" class="campo-label">
+            Asignatura <span aria-hidden="true">*</span>
+            <span class="sr-only">(obligatorio)</span>
+          </label>
+          <select
+            id="asignatura"
+            name="asignatura"
+            class="campo-select"
+            required
+            aria-required="true"
+            aria-describedby="asignatura-error"
+          >
+            <option value="">-- Selecciona una asignatura --</option>
+            <option value="ing-web">Ingeniería Web</option>
+            <option value="bd">Bases de Datos</option>
+            <option value="poo">Programación Orientada a Objetos</option>
+            <option value="arq-soft">Arquitectura de Software</option>
+          </select>
+          <span
+            id="asignatura-error"
+            class="campo-error"
+            role="alert"
+            aria-live="polite"
+            hidden
+          >Debes seleccionar una asignatura.</span>
+        </div>
+
+        <!-- Consideración A: botón navegable por teclado con focus visible -->
+        <button type="submit" class="btn-primario">
+          Consultar notas
+        </button>
+      </form>
+    </section>
+
+    <!-- Sección de resultados -->
+    <section
+      id="seccion-resultados"
+      aria-labelledby="titulo-resultados"
+      aria-live="polite"
+      class="section-resultados"
+      hidden
+    >
+      <h2 id="titulo-resultados">Resultados</h2>
+
+      <!-- Consideración G: table semántica con caption y scope -->
+      <div class="tabla-wrapper" role="region" aria-label="Tabla de calificaciones" tabindex="0">
+        <table class="tabla-notas" aria-describedby="tabla-descripcion">
+          <caption id="tabla-descripcion" class="tabla-caption">
+            Calificaciones del período seleccionado
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Corte</th>
+              <th scope="col">Actividad</th>
+              <th scope="col">Porcentaje</th>
+              <th scope="col">Nota</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-cuerpo">
+            <!-- Filas generadas por JS -->
+          </tbody>
+          <tfoot>
+            <tr class="fila-total">
+              <th scope="row" colspan="2">Promedio final</th>
+              <td>100 %</td>
+              <td id="promedio-final" aria-label="Promedio final">—</td>
+              <td id="estado-final" aria-label="Estado final">—</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <!-- Alerta de estado accesible -->
+      <div id="alerta-estado" class="alerta" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- Consideración G: aside semántico -->
+    <aside aria-labelledby="titulo-leyenda" class="aside-leyenda">
+      <h2 id="titulo-leyenda">Escala de calificación</h2>
+      <ul class="leyenda-lista" role="list">
+        <li><span class="badge badge--aprobado" aria-label="Aprobado">Aprobado</span> 3.0 – 5.0</li>
+        <li><span class="badge badge--en-riesgo" aria-label="En riesgo">En riesgo</span> 2.5 – 2.9</li>
+        <li><span class="badge badge--reprobado" aria-label="Reprobado">Reprobado</span> 0.0 – 2.4</li>
+      </ul>
+    </aside>
+
+  </main>
+
+  <!-- Consideración G: footer semántico -->
+  <footer role="contentinfo" class="site-footer">
+    <p>Universidad Cooperativa de Colombia — Sistema Académico &copy; 2025</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "portal-notas-a11y",
+  "version": "1.0.0",
+  "description": "Portal de Notas accesible — Trabajo Independiente Ingeniería Web UCC",
+  "scripts": {
+    "dev": "npx serve src -p 3000",
+    "start": "npx serve src -p 3000"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  },
+  "keywords": ["accesibilidad", "wcag", "a11y", "ingenieria-web"],
+  "author": "Ingeniería de Software — UCC",
+  "license": "MIT"
+}

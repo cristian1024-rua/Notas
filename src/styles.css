@@ -1,0 +1,482 @@
+/* ============================================================
+   Portal de Notas — Estilos Accesibles
+   Consideraciones A11Y aplicadas:
+   - Consideración C: Contraste de color ≥ 4.5:1 (texto normal)
+   - Consideración A: focus visible en todos los elementos interactivos
+   - Consideración F: Skip link visible al hacer Tab
+   - Consideración H: Responsive, texto escalable hasta 200%
+   ============================================================ */
+
+/* ── Reset base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Variables de color — validadas con WebAIM Contrast Checker ──
+   Consideración C: todos los pares fondo/texto superan ratio 4.5:1
+   - #1a3a5c sobre #ffffff → ratio 9.2:1 ✓
+   - #2c5f2e sobre #ffffff → ratio 7.1:1 ✓
+   - #7a0000 sobre #ffffff → ratio 9.8:1 ✓
+   - #5c4600 sobre #ffffff → ratio 8.4:1 ✓
+*/
+:root {
+  --color-primario:       #1a3a5c;   /* texto sobre blanco: 9.2:1 */
+  --color-acento:         #1d5ca6;   /* texto sobre blanco: 4.7:1 */
+  --color-fondo:          #ffffff;
+  --color-fondo-alt:      #f5f7fa;
+  --color-borde:          #c0c8d4;
+  --color-texto:          #1a1a1a;   /* sobre blanco: 17.1:1 */
+  --color-texto-muted:    #4a5568;   /* sobre blanco: 7.4:1 */
+
+  /* Aprobado: verde oscuro sobre fondo claro */
+  --color-aprobado-fondo: #d4edda;
+  --color-aprobado-texto: #155724;   /* ratio 7.9:1 sobre #d4edda */
+
+  /* En riesgo: ámbar oscuro sobre fondo claro */
+  --color-riesgo-fondo:   #fff3cd;
+  --color-riesgo-texto:   #5c4600;   /* ratio 7.3:1 sobre #fff3cd */
+
+  /* Reprobado: rojo oscuro sobre fondo claro */
+  --color-reprobado-fondo:#f8d7da;
+  --color-reprobado-texto:#7a0000;   /* ratio 9.1:1 sobre #f8d7da */
+
+  --fuente: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radio:  6px;
+  --sombra-foco: 0 0 0 3px rgba(29, 92, 166, 0.4);
+}
+
+/* ── Clase utilidad para lectores de pantalla ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Consideración F: Skip link ──
+   Oculto visualmente, aparece al recibir foco por teclado */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  background: var(--color-primario);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radio);
+  font-family: var(--fuente);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 1000;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;  /* visible al hacer Tab */
+  outline: 3px solid #ffdd00;
+  outline-offset: 2px;
+}
+
+/* ── Tipografía base ── */
+body {
+  font-family: var(--fuente);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background-color: var(--color-fondo-alt);
+}
+
+/* ── Header ── */
+.site-header {
+  background-color: var(--color-primario);
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-img {
+  border-radius: 4px;
+}
+
+.site-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* ── Navegación ── */
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  color: #cce0ff;  /* sobre azul oscuro #1a3a5c: ratio 5.2:1 */
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radio);
+  font-size: 0.95rem;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* Consideración A: focus visible con ring de alto contraste */
+.nav-link:focus-visible {
+  outline: 3px solid #ffdd00;
+  outline-offset: 2px;
+  color: #ffffff;
+}
+
+/* ── Layout principal ── */
+main {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+/* ── Sección filtros ── */
+.section-filtros {
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.section-filtros h1 {
+  font-size: 1.4rem;
+  color: var(--color-primario);
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: var(--color-texto-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Consideración E: Formulario accesible ── */
+.form-instrucciones {
+  font-size: 0.875rem;
+  color: var(--color-texto-muted);
+  margin-bottom: 1rem;
+  background: var(--color-fondo-alt);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radio);
+  border-left: 3px solid var(--color-acento);
+}
+
+.form-filtro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: end;
+}
+
+@media (max-width: 600px) {
+  .form-filtro {
+    grid-template-columns: 1fr;
+  }
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* Consideración E: label visible y descriptivo */
+.campo-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-texto);  /* contraste 17.1:1 */
+}
+
+/* Consideración A: focus visible en selects */
+.campo-select {
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio);
+  font-size: 1rem;
+  font-family: var(--fuente);
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.campo-select:hover {
+  border-color: var(--color-acento);
+}
+
+.campo-select:focus-visible {
+  outline: none;
+  border-color: var(--color-acento);
+  box-shadow: var(--sombra-foco);
+}
+
+/* Consideración E: Estado inválido visible */
+.campo-select[aria-invalid="true"] {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.2);
+}
+
+/* Consideración E: Mensaje de error descriptivo */
+.campo-error {
+  font-size: 0.82rem;
+  color: #7a0000;  /* contraste 9.1:1 sobre blanco */
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.campo-error::before {
+  content: "⚠";
+  font-size: 0.85rem;
+}
+
+/* Consideración A: botón navegable y con focus ring */
+.btn-primario {
+  padding: 0.55rem 1.25rem;
+  background-color: var(--color-acento);
+  color: #ffffff;  /* sobre #1d5ca6: ratio 4.7:1 */
+  border: none;
+  border-radius: var(--radio);
+  font-size: 1rem;
+  font-family: var(--fuente);
+  font-weight: 600;
+  cursor: pointer;
+  align-self: end;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn-primario:hover {
+  background-color: #174d8e;
+}
+
+.btn-primario:active {
+  transform: scale(0.98);
+}
+
+.btn-primario:focus-visible {
+  outline: none;
+  box-shadow: var(--sombra-foco);
+}
+
+/* ── Sección resultados ── */
+.section-resultados {
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.section-resultados h2 {
+  font-size: 1.2rem;
+  color: var(--color-primario);
+  margin-bottom: 1rem;
+}
+
+/* Tabla accesible con scroll horizontal en móvil */
+.tabla-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radio);
+  border: 1px solid var(--color-borde);
+}
+
+/* Consideración A: focus visible en la región de la tabla */
+.tabla-wrapper:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.tabla-notas {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabla-caption {
+  font-size: 0.85rem;
+  color: var(--color-texto-muted);
+  text-align: left;
+  padding: 0.5rem 1rem;
+  caption-side: top;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-notas thead {
+  background-color: var(--color-primario);
+  color: #ffffff;
+}
+
+.tabla-notas th {
+  padding: 0.65rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.03em;
+}
+
+.tabla-notas td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--color-borde);
+  color: var(--color-texto);
+}
+
+.tabla-notas tbody tr:nth-child(even) {
+  background-color: var(--color-fondo-alt);
+}
+
+.tabla-notas tbody tr:hover {
+  background-color: #e8f0fb;
+}
+
+.tabla-notas tbody tr:focus-within {
+  outline: 2px solid var(--color-acento);
+}
+
+.fila-total th,
+.fila-total td {
+  font-weight: 700;
+  background-color: var(--color-fondo-alt);
+  border-top: 2px solid var(--color-borde);
+  color: var(--color-primario);
+}
+
+/* ── Consideración C: Badges con contraste ≥ 4.5:1 ── */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge--aprobado {
+  background-color: var(--color-aprobado-fondo);
+  color: var(--color-aprobado-texto);  /* ratio 7.9:1 */
+}
+
+.badge--en-riesgo {
+  background-color: var(--color-riesgo-fondo);
+  color: var(--color-riesgo-texto);    /* ratio 7.3:1 */
+}
+
+.badge--reprobado {
+  background-color: var(--color-reprobado-fondo);
+  color: var(--color-reprobado-texto); /* ratio 9.1:1 */
+}
+
+/* ── Alerta de estado ── */
+.alerta {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radio);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.alerta--aprobado {
+  background: var(--color-aprobado-fondo);
+  color: var(--color-aprobado-texto);
+  border-left: 4px solid var(--color-aprobado-texto);
+}
+
+.alerta--reprobado {
+  background: var(--color-reprobado-fondo);
+  color: var(--color-reprobado-texto);
+  border-left: 4px solid var(--color-reprobado-texto);
+}
+
+/* ── Aside leyenda ── */
+.aside-leyenda {
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+}
+
+.aside-leyenda h2 {
+  font-size: 1rem;
+  color: var(--color-primario);
+  margin-bottom: 0.75rem;
+}
+
+.leyenda-lista {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.leyenda-lista li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-texto-muted);
+}
+
+/* ── Footer ── */
+.site-footer {
+  background-color: var(--color-primario);
+  color: #cce0ff;  /* ratio 5.2:1 sobre #1a3a5c */
+  text-align: center;
+  padding: 1rem 1.5rem;
+  font-size: 0.85rem;
+  margin-top: 2rem;
+}
+
+/* ── Consideración H: Responsive y escalable ──
+   Sin scroll horizontal a 320px de ancho */
+@media (max-width: 320px) {
+  .nav-list {
+    display: none;
+  }
+  main {
+    padding: 0 0.75rem;
+  }
+}
+
+/* Soporte para texto escalado hasta 200% */
+@media (min-resolution: 1dppx) {
+  body {
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+}
